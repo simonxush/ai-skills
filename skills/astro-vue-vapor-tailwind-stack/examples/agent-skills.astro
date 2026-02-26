@@ -1,0 +1,31 @@
+---
+// 导入布局和 Vapor 组件
+import Layout from '../layouts/Layout.astro';
+// 注意：在 Astro 中引入 Vapor 组件，配置好 vite 插件后直接引入即可
+import SkillCard from '../components/SkillCard.vapor.vue';
+
+// 我们可以从服务端/数据库获取用户拥有的技能 ID 列表
+const activeSkillIds = ['web_search', 'code_execution'];
+---
+
+<Layout title="Agent Skills Configuration">
+  <div class="max-w-3xl mx-auto py-12 px-4">
+    
+    <header class="mb-10">
+      <h1 class="text-3xl font-extrabold tracking-tight text-gray-900">
+        Agent Skills
+      </h1>
+      <p class="mt-2 text-sm text-gray-500">
+        配置并管理您的 AI 智能体拥有的扩展能力。开启 Vapor Mode 体验极致性能。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {activeSkillIds.map((id) => (
+        // 使用 client:load 指令，确保在页面加载时立刻激活 Vue Vapor 实例
+        <SkillCard skillId={id} client:load />
+      ))}
+    </div>
+
+  </div>
+</Layout>
